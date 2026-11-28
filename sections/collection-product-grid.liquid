@@ -4,6 +4,17 @@
 %}
 
 {% for product in products %}
+    <a href="{{ product.url }}">
+        {% if product.featured_image %}
+            {{ 
+                product.featured_image | 
+                image_url: width: 600, height: 600 | 
+                image_tag:
+                loading: 'lazy',
+                alt: product.title  
+            }}
+        {% endif %}
+    </a>
     {{ product.title }}
 {% endfor %}
 
