@@ -35,10 +35,12 @@
 
 
 <script>
-    form.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        e.preventDefault();
-        alert();
+    (() => {
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
+            e.preventDefault();
+            alert();
+        })
     })
 </script>
 
