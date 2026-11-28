@@ -1,7 +1,8 @@
 {% liquid  
     assign collection = section.settings.collection
+    assign products = collection.products
 %}
-{{ collection.products_count }}
+{{ products.first }}
 
 {% schema %}
 {
