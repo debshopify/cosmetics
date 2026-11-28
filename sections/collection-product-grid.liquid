@@ -35,7 +35,8 @@
 
 
 <script>
-    form.addEventListener('submit', async (e)=> {
+    form.addEventListener('submit', async (event) => {
+        event.preventDefault();
         e.preventDefault();
         alert();
     })
