@@ -5,32 +5,40 @@
 
 {% for product in products %}
     <div class="product-grid-main">
-        <a href="{{ product.url }}">
-            {% if product.featured_image %}
-                {{ 
-                    product.featured_image | 
-                    image_url: width: 150, height: 150 | 
-                    image_tag:
-                    loading: 'lazy',
-                    alt: product.title  
-                }}
-            {% endif %}
-        </a>
-        <div class="product-inner">
-            {{ product.title }}
-            {{ product.description }}
-            {{ product.price | money }}
-        </div>
-        <div class="add-to-cart-main">
-            {% if product.available %}
-                <button type="submit">Add to cart</button>
-            {% else %}
-                <span>sold out</span>
-            {% endif %}
-        </div>
+        <form>
+            <a href="{{ product.url }}">
+                {% if product.featured_image %}
+                    {{ 
+                        product.featured_image | 
+                        image_url: width: 150, height: 150 | 
+                        image_tag:
+                        loading: 'lazy',
+                        alt: product.title  
+                    }}
+                {% endif %}
+            </a>
+            <div class="product-inner">
+                {{ product.title }}
+                {{ product.description }}
+                {{ product.price | money }}
+            </div>
+            <div class="add-to-cart-main">
+                {% if product.available %}
+                    <button type="submit">Add to cart</button>
+                {% else %}
+                    <span>sold out</span>
+                {% endif %}
+            </div>
+        </form>
     </div>
 {% endfor %}
 
+
+<script>
+    submit.addEventListener(
+        alert('hi');
+    )
+</script>
 
 
 {% schema %}
