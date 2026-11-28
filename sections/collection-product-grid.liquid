@@ -2,7 +2,10 @@
     assign collection = section.settings.collection
     assign products = collection.products
 %}
-{{ products.first }}
+
+{% for product in products %}
+    {{ product.title }}
+{% endfor %}
 
 {% schema %}
 {
