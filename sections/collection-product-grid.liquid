@@ -21,6 +21,13 @@
             {{ product.description }}
             {{ product.price | money }}
         </div>
+        <div class="add-to-cart-main">
+            {% if product.available %}
+                <button type="submit">Add to cart</button>
+            {% else %}
+                <span>sold out</span>
+            {% endif %}
+        </div>
     </div>
 {% endfor %}
 
