@@ -20,6 +20,8 @@
             {{ product.title }}
             {{ product.description }}
             {{ product.price | money }}
+
+            {{ product.options }}
         </div>
         <div class="add-to-cart-main">
             {% if product.available %}
@@ -30,6 +32,8 @@
         </div>
     </div>
 {% endfor %}
+
+
 
 {% schema %}
 {
