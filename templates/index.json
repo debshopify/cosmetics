@@ -198,7 +198,7 @@
       "type": "collection-product-grid",
       "name": "collection product grid",
       "settings": {
-        "collection": "frontpage"
+        "collection": "featured-products"
       }
     }
   },
