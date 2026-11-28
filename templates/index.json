@@ -197,7 +197,9 @@
     "collection_product_grid_AWVmV7": {
       "type": "collection-product-grid",
       "name": "collection product grid",
-      "settings": {}
+      "settings": {
+        "collection": "frontpage"
+      }
     }
   },
   "order": [
