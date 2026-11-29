@@ -24,7 +24,7 @@
             </div>
             <div class="add-to-cart-main">
                 {% if product.available %}
-                    <button type="submit">Add to cart</button>
+                    <button type="submit" class="add-to-cart-btn">Add to cart</button>
                 {% else %}
                     <span>sold out</span>
                 {% endif %}
@@ -35,14 +35,14 @@
 
 
 <script>
-    (() => {
-        alert('hi');
-        form.addEventListener('submit', async (event) => {
-            event.preventDefault();
-            e.preventDefault();
-            alert();
-        })
-    })
+const submit = document.querySelector(".add-to-cart-btn");
+
+submit.addEventListener( 'click', (e) => {
+
+    alert("hi");
+
+});
+
 </script>
 
 
