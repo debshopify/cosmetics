@@ -24,11 +24,20 @@
             </div>
             <div class="add-to-cart-main">
                 {% if product.available %}
+                    <div class="quantity-selector" data-attr="{{ product.selected_or_first_available_variant.id }}">
+                        <span class="qty-plus">+</span>
+                            <input type="number" class="quantity-box" data-attr="{{ product.selected_or_first_available_variant.id }}" value="1">
+                        <span class="qty-minus">-</span>
+                    </div>
+                    <button type="button" class="update-cart">update</button>
                     <button type="button" data-attr="{{ product.selected_or_first_available_variant.id }}" class="add-to-cart-btn">Add to cart</button>
                 {% else %}
                     <span>sold out</span>
                 {% endif %}
                 <button type="button" class="open-cart">cart</button>
+                
+                
+                
             </div>
         </form>
     </div>
