@@ -40,6 +40,10 @@ const submits = document.querySelectorAll(".add-to-cart-btn");
 submits.forEach((submit)=> {
     submit.addEventListener("click", ()=> {
         const selected_product = submit.getAttribute("data-attr");
+
+        const response = await fetch( window.Shopify.routes.root + 'cart.js');
+        console.log(response.json());
+
     });
 });
 
