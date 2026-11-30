@@ -24,7 +24,7 @@
             </div>
             <div class="add-to-cart-main">
                 {% if product.available %}
-                    <button type="button" class="add-to-cart-btn">Add to cart</button>
+                    <button type="button" data-attr="{{ product.selected_or_first_available_variant }}" class="add-to-cart-btn">Add to cart</button>
                 {% else %}
                     <span>sold out</span>
                 {% endif %}
