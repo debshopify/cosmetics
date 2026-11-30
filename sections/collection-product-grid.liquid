@@ -28,6 +28,7 @@
                 {% else %}
                     <span>sold out</span>
                 {% endif %}
+                <button type="button" class="open-cart">cart</button>
             </div>
         </form>
     </div>
@@ -35,16 +36,15 @@
 
 
 <script>
-const submits = document.querySelectorAll(".add-to-cart-btn");
+open-cart
 
-submits.forEach((submit)=> {
-    submit.addEventListener("click", async ()=> {
-        const selected_product = submit.getAttribute("data-attr");
+const cart_views = document.querySelectorAll(".open-cart");
 
-        const response = await fetch( window.Shopify.routes.root + 'cart.js');
-        const cart = await response.json();
-        console.log(cart);
-
+cart_views.forEach((each_cart_btn)=> {
+    each_cart_btn.addEventListener("click", async ()=> {
+        const response = await fetch(window.Shopify.routes.root + 'cart.js');
+        const current_cart = await response.json();
+        console.log(current_cart.items);
     });
 });
 
