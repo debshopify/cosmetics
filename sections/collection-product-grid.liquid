@@ -53,8 +53,6 @@ add_to_cart_all_btn.forEach((add_to_cart)=> {
 
        const variant = add_to_cart.getAttribute("data-attr");
        const variant_quantity = 1;
-       
-       alert(variant + variant_quantity);
 
        const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
                                     method: 'POST',
