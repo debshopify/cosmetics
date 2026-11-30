@@ -38,11 +38,11 @@
 const submits = document.querySelectorAll(".add-to-cart-btn");
 
 submits.forEach((submit)=> {
-    submit.addEventListener("click", ()=> {
+    submit.addEventListener("click", async ()=> {
         const selected_product = submit.getAttribute("data-attr");
 
-        const response = fetch( window.Shopify.routes.root + 'cart.js');
-        const cart = response;
+        const response = await fetch( window.Shopify.routes.root + 'cart.js');
+        const cart = await response.json();
         console.log(cart);
 
     });
