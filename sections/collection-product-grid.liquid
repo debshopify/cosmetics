@@ -46,6 +46,31 @@ cart_views.forEach((each_cart_btn)=> {
     });
 });
 
+const add_to_cart_all = document.querySelector("add-to-cart-btn");
+
+add_to_cart_all.forEach((add_to_cart)=> {
+    add_to_cart.addEventListener("click", async (e)=> {
+        const variant = add_to_cart.getAttribute('data-attr');
+        const response = await fetch(window.Shopify.routes.root + 'add.js'
+                            {
+                                method: 'POST',
+                                headers: {
+                                    'Content-Type': 'application/json'
+                                },
+                                body: json.stringify({
+                                    items: [
+                                        {
+                                            id: variant,
+                                            quantity: 1
+                                        }
+                                    ]
+                                })
+                            });
+        const cart_response = await response.json();
+        console.log(cart_response);
+    });
+});
+
 </script>
 
 
