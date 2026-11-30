@@ -46,28 +46,32 @@ cart_views.forEach((each_cart_btn)=> {
     });
 });
 
-const add_to_cart_all = document.querySelectorAll(".add-to-cart-btn");
+const add_to_cart_all_btn = document.querySelectorAll(".add-to-cart-btn");
 
-add_to_cart_all.forEach((add_to_cart)=> {
+add_to_cart_all_btn.forEach((add_to_cart)=> {
     add_to_cart.addEventListener("click", async ()=> {
-        let variant = add_to_cart.getAttribute('data-attr');
-        const response = await fetch(window.Shopify.routes.root + 'cart/add.js',
-                            {
-                                method: 'POST',
-                                headers: {
-                                    'Content-Type': 'application/json'
-                                },
-                                body: JSON.stringify({
-                                    items: [
-                                        {
-                                            id: 68200334229682,
-                                            quantity: 1
-                                        }
-                                    ]
-                                })
-                            });
-        const cart_response = await response.json();
-        console.log(cart_response);
+
+       const variant = add_to_cart.getAttribute("data-attr");
+       const variant_quantity = 1;
+       
+       alert(variant + variant_quantity);
+
+       const response = await fetch(window.Shopify.routes.root + 'cart/add.js', {
+                                    method: 'POST',
+                                    headers: {
+                                        'Content-Type': 'application/json'
+                                    },
+                                    body : JSON.stringify({
+                                            items: [
+                                                {
+                                                    id: variant,
+                                                    quantity: variant_quantity
+                                                }
+                                            ]
+                                        })
+                                    });
+        const add_to_cart_res = await response.json();
+        console.log(add_to_cart_res);
     });
 });
 
