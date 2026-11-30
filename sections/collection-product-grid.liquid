@@ -49,7 +49,7 @@ cart_views.forEach((each_cart_btn)=> {
 const add_to_cart_all = document.querySelectorAll("add-to-cart-btn");
 
 add_to_cart_all.forEach((add_to_cart)=> {
-    add_to_cart.addEventListener("click", async (e)=> {
+    add_to_cart.addEventListener("click", async ()=> {
 
         const variant = add_to_cart.getAttribute('data-attr');
         alert(variant);
