@@ -21,6 +21,13 @@
                 {{ product.title }}
                 {{ product.description }}
                 {{ product.price | money }}
+
+                <select>
+                    {% for product_variant in product.variants %}
+                        <option>{{ product_variant.title }}</option>
+                    {% endfor %}
+                </select>
+
             </div>
             <div class="add-to-cart-main">
                 {% if product.available %}
@@ -84,6 +91,10 @@ add_to_cart_all_btn.forEach((add_to_cart)=> {
         console.log(add_to_cart_res);
     });
 });
+
+const update_cart_all = document.querySelectorAll(".update-cart");
+
+
 
 </script>
 
